@@ -21,6 +21,12 @@ from colloquium.elements.conversation import (
     reset as reset_conversations,
 )
 
+from colloquium.elements.include import (
+    PATTERN as INCLUDE_PATTERN,
+    process as process_include,
+    reset as reset_include,
+    set_base_dir as set_include_base_dir,
+)
 from colloquium.elements.iframe import (
     PATTERN as IFRAME_PATTERN,
     process as process_iframe,
@@ -33,6 +39,7 @@ ELEMENTS = [
     (CHART_PATTERN, process_chart),
     (CONV_PATTERN, process_conversation),
     (IFRAME_PATTERN, process_iframe),
+    (INCLUDE_PATTERN, process_include),
 ]
 
 
@@ -50,3 +57,4 @@ def reset() -> None:
     reset_charts()
     reset_conversations()
     reset_iframes()
+    reset_include()

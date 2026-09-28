@@ -204,6 +204,7 @@ def parse_file(path: str) -> Deck:
     text = md_path.read_text(encoding="utf-8")
     deck = parse_markdown(text)
 
+    deck.base_dir = str(md_path.parent)
     # Resolve bibliography path relative to the markdown file
     if deck.bibliography and not Path(deck.bibliography).is_absolute():
         deck.bibliography = str(md_path.parent / deck.bibliography)

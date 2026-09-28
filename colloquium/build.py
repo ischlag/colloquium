@@ -1700,6 +1700,7 @@ def _build_font_css(fonts: dict | None) -> str:
 def build_deck(deck: Deck, include_master: bool = False) -> str:
     """Build a Deck into a self-contained HTML string."""
     elements.reset()
+    elements.set_include_base_dir(getattr(deck, "base_dir", None))
     md = _create_md_renderer()
     theme_css = _read_theme_css(deck.theme)
     presentation_js = _read_presentation_js(deck.theme)
